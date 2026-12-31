@@ -4,7 +4,7 @@
  * 后端接口见 docs/API.md，规则引擎见 src/engine.js
  * 仅使用体验筹码，纯娱乐，不可购买/兑换/提现。
  * ============================================================ */
-const API = '';                       // 同源部署留空；跳域填后端地址，如 https://xxx.example.com
+const API = '';                       // 同源部署留空；前后端不同源就填后端地址，如 https://xxx.example.com
 const POLL = 1500;                    // 轮询间隔（毫秒）
 const SUIT = { s: '♠', h: '♥', d: '♦', c: '♣' };
 const TYPE_META = {
