@@ -1,0 +1,12 @@
+{
+  "name": "cardroom-open",
+  "version": "1.0.0",
+  "description": "真人房间制棋牌（牛牛/炸金花/二十一点/五百一千/斗地主）：开房、抢庄下注、服务端真随机发牌、桌内聊天，零依赖 Node 服务 + 单文件前端",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["cards", "poker", "niuniu", "zhajinhua", "blackjack", "dou-dizhu", "multiplayer"],
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
