@@ -1,6 +1,6 @@
 'use strict';
 /**
- * 休闲桌游 —— 真人房间制对决（无机器人 · 真随机 · 筹码下注抢庄）
+ * 休闲桌游 v3 —— 真人房间制对决（无机器人 · 真随机 · 筹码下注抢庄）
  *
  * 规则
  * - 开房得 6 位房号，好友输房号进同一间；牛牛 / 炸金花 / 二十一点 / 五百一千 支持 2–8 人，
@@ -384,7 +384,8 @@ function settleBanker(doc, room) {
     const amount = round2(unit * mul * bankMult);
     if (win) {
       const pay = Math.min(amount, bankU ? chipsOf(bankU) : amount);
-      u.chips = round2(chipsOf(u) + pay);
+      // 下注时本金 unit 已进彩池，这里连本金一起退回：净赢 pay，庄家付 pay，全桌筹码守恒
+      u.chips = round2(chipsOf(u) + pay + unit);
       bankDelta = round2(bankDelta - pay);
       s.delta = pay;
       lines.push(`${s.nick} 赢 ${pay}（${mul}×${bankMult}）`);
